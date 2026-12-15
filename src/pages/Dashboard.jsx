@@ -7,7 +7,7 @@ import { Avatar, Empty } from '../components/ui'
 const DOMAIN_COLORS = ['pink', 'mint', 'butter', 'cobalt', 'peach', 'lilac', 'sky', 'ink']
 
 export default function Dashboard({ go }) {
-  const { state } = useStore()
+  const { state, cohort } = useStore()
   const { students, groups, sessions } = state
 
   const data = useMemo(() => {
@@ -48,7 +48,7 @@ export default function Dashboard({ go }) {
   if (!students.length) {
     return (
       <Empty
-        title="No students yet"
+        title={`No students in ${cohort.name} yet`}
         action={<button className="btn btn-primary" onClick={() => go('import')}>Import students</button>}
       >
         Bring in the Google Form responses or an Excel sheet and your dashboard fills itself.
@@ -68,7 +68,7 @@ export default function Dashboard({ go }) {
             : 'No classes planned this week'}
         </h1>
         <p className="hero-sub">
-          {students.length} students in {groups.length} {groups.length === 1 ? 'squad' : 'squads'}
+          {cohort.name}: {students.length} students in {groups.length} {groups.length === 1 ? 'squad' : 'squads'}
           {data.unassigned ? `, ${data.unassigned} still waiting for a squad` : ', everyone placed'}.
         </p>
       </section>

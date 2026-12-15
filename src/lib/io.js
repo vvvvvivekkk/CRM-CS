@@ -2,7 +2,7 @@
 import * as XLSX from 'xlsx'
 import { mapHeaders, rowToStudent, STAGES } from './fields'
 
-function rowsToStudents(rows) {
+export function rowsToStudents(rows) {
   if (!rows.length) return []
   const headerMap = mapHeaders(Object.keys(rows[0]))
   return rows.map((r) => rowToStudent(r, headerMap)).filter(Boolean)

@@ -97,7 +97,7 @@ export default function Students({ go }) {
 }
 
 export function StudentDrawer({ id, onClose }) {
-  const { state, dispatch, notify } = useStore()
+  const { state, full, dispatch, notify, cohort } = useStore()
   const s = state.students.find((x) => x.id === id)
   const st = s ? studentStats(state, s.id) : null
   const g = s && state.groups.find((x) => x.id === s.groupId)
@@ -151,6 +151,20 @@ export function StudentDrawer({ id, onClose }) {
               <select className="input" value={s.groupId || ''} onChange={(e) => dispatch({ type: 'ASSIGN', id: s.id, groupId: e.target.value || null })}>
                 <option value="">No squad</option>
                 {state.groups.map((x) => <option key={x.id} value={x.id}>{x.name} · {x.domain || 'Mixed'}</option>)}
+              </select>
+            </Field>
+            <Field label="Cohort">
+              <select
+                className="input"
+                value={cohort.id}
+                onChange={(e) => {
+                  const to = full.cohorts.find((c) => c.id === e.target.value)
+                  dispatch({ type: 'MOVE_STUDENT', id: s.id, to: to.id })
+                  notify(`Moved ${s.name} to ${to.name}`)
+                  onClose()
+                }}
+              >
+                {full.cohorts.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
               </select>
             </Field>
             <Field label="Domain">
