@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useStore, GROUP_COLORS } from '../lib/store'
 import { autoGroup } from '../lib/grouping'
-import { DAYS, SLOTS, SLOT_TIME, newId } from '../lib/fields'
+import { CLASS_DAYS, SLOTS, SLOT_TIME, newId } from '../lib/fields'
 import { today, nextDay, addDays } from '../lib/dates'
 import { Avatar, Dots, Empty, Field, Modal } from '../components/ui'
 import { StudentDrawer } from './Students'
@@ -101,7 +101,7 @@ export default function Groups({ go }) {
                 <div className="squad-when">
                   <select className="input input-sm" value={g.day || ''} onChange={(e) => dispatch({ type: 'UPDATE_GROUP', id: g.id, patch: { day: e.target.value || null } })} aria-label="Class day">
                     <option value="">Day?</option>
-                    {DAYS.map((d) => <option key={d}>{d}</option>)}
+                    {CLASS_DAYS.map((d) => <option key={d}>{d}</option>)}
                   </select>
                   <select className="input input-sm" value={g.slot || ''} onChange={(e) => dispatch({ type: 'UPDATE_GROUP', id: g.id, patch: { slot: e.target.value || null } })} aria-label="Class time">
                     <option value="">Time?</option>
@@ -240,7 +240,7 @@ export function PlanModal({ group, onClose }) {
   return (
     <Modal open onClose={onClose} title={`Plan classes for ${group.name}`}>
       <form className="form" onSubmit={create}>
-        <p className="muted">One class every {day}{group.day ? '' : ' (set a day on the squad to change this)'}.</p>
+        <p className="muted">One online class every {day}{group.day ? '' : ' (set a day on the squad to change this)'}.</p>
         <div className="two-col">
           <Field label="Starting from"><input className="input" type="date" required value={f.start} onChange={(e) => setF({ ...f, start: e.target.value })} /></Field>
           <Field label="Number of weeks"><input className="input" type="number" min="1" max="52" value={f.weeks} onChange={(e) => setF({ ...f, weeks: e.target.value })} /></Field>

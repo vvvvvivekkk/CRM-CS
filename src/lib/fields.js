@@ -29,6 +29,8 @@ const COLUMNS = [
 ]
 
 export const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+// Classes run on weekends only, so these are the days offered when picking a squad's day.
+export const CLASS_DAYS = ['Sat', 'Sun']
 export const SLOTS = ['Morning', 'Afternoon', 'Evening', 'Night']
 export const SLOT_TIME = { Morning: '08:00', Afternoon: '13:00', Evening: '18:00', Night: '20:30' }
 

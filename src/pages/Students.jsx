@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useStore, studentStats } from '../lib/store'
-import { STAGES, DOMAINS, DAYS, SLOTS, newId } from '../lib/fields'
+import { STAGES, DOMAINS, CLASS_DAYS, SLOTS, newId } from '../lib/fields'
 import { pretty } from '../lib/dates'
 import { Avatar, Dots, Empty, Field, Modal } from '../components/ui'
 
@@ -170,7 +170,7 @@ export function StudentDrawer({ id, onClose }) {
             <div><dt>Free on</dt><dd>{s.days.join(', ') || '–'} · {s.slots.join(', ') || '–'}</dd></div>
             <div><dt>Goal</dt><dd>{s.goal || '–'}</dd></div>
             <div><dt>Topic idea</dt><dd>{s.topic || '–'}</dd></div>
-            <div><dt>Hours per week</dt><dd>{s.hours || '–'} · {s.mode || '–'}</dd></div>
+            <div><dt>Hours per week</dt><dd>{s.hours || '–'}</dd></div>
             {s.friend && (
               <div><dt>Wants to be with</dt><dd>
                 {s.friend}{' '}
@@ -263,7 +263,7 @@ function AddStudent({ open, onClose }) {
         </div>
         <fieldset className="chips-field">
           <legend>Free days</legend>
-          {DAYS.map((d) => <button type="button" key={d} className={`chip ${f.days.includes(d) ? 'on' : ''}`} aria-pressed={f.days.includes(d)} onClick={() => toggle('days', d)}>{d}</button>)}
+          {CLASS_DAYS.map((d) => <button type="button" key={d} className={`chip ${f.days.includes(d) ? 'on' : ''}`} aria-pressed={f.days.includes(d)} onClick={() => toggle('days', d)}>{d}</button>)}
         </fieldset>
         <fieldset className="chips-field">
           <legend>Free time</legend>

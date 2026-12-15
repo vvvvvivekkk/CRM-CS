@@ -16,7 +16,7 @@ and link the form to a Google Sheet (*Responses → Link to Sheets*).
 | 1 | Full name | Short answer | Yes | |
 | 2 | Phone number (WhatsApp) | Short answer | Yes | Validation: Number, or regex `^[+0-9 ]{10,15}$` |
 | 3 | Email address | Short answer | Yes | Validation: Text → Email |
-| 4 | City / Country | Short answer | No | Helps with time zones / offline classes |
+| 4 | City / Country | Short answer | No | Helps with time zones (all classes are online) |
 
 ## Section 2 — Background
 
@@ -43,19 +43,17 @@ and link the form to a Google Sheet (*Responses → Link to Sheets*).
 
 | # | Question title | Type | Required | Options / notes |
 |---|---|---|---|---|
-| 16 | Preferred days | Checkboxes | Yes | Monday … Sunday |
+| 16 | Preferred days | Checkboxes | Yes | Saturday · Sunday (classes run on weekends only) |
 | 17 | Preferred time slots | Checkboxes | Yes | Morning (7-10 AM) · Afternoon (12-3 PM) · Evening (5-8 PM) · Night (8-11 PM) |
 | 18 | Hours per week you can give | Multiple choice | Yes | 2-3 hours · 4-6 hours · 7+ hours |
-| 19 | Preferred mode | Multiple choice | Yes | Online · Offline · Either |
-| 20 | Friend you want to be grouped with | Short answer | No | Friend's full name, if any |
+| 19 | Friend you want to be grouped with | Short answer | No | Friend's full name, if any |
 
 ## Section 5 — Final
 
 | # | Question title | Type | Required | Options / notes |
 |---|---|---|---|---|
-| 21 | How did you hear about us? | Multiple choice | No | Instagram · LinkedIn · WhatsApp · Friend · College · Other |
-| 22 | Anything else we should know? | Paragraph | No | |
-| 23 | Consent | Checkbox | Yes | "I agree that my details are used for class scheduling and progress tracking." |
+| 20 | Anything else we should know? | Paragraph | No | |
+| 21 | Consent | Checkbox | Yes | "I agree that my details are used for class scheduling and progress tracking." |
 
 ---
 
